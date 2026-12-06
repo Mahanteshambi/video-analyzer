@@ -8,6 +8,10 @@ Let Claude **watch** short videos from a link: Instagram Reels, YouTube Shorts, 
 
 <!-- mcp-name: io.github.Mahanteshambi/video-analyzer -->
 
+![30-second demo: install, paste a link, the tool watches the video, Claude answers](https://raw.githubusercontent.com/Mahanteshambi/video-analyzer/main/docs/demo.gif)
+
+<sub>[Watch as MP4](docs/demo.mp4)</sub>
+
 Paste a link into Claude and ask anything: *"summarise this Reel"*, *"why does the hook work?"*,
 *"fact-check this claim"*, *"what do this channel's 10 most-viewed Shorts have in common?"*
 
