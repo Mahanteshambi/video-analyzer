@@ -57,7 +57,6 @@ CallToolResult fields are snake_case (`is_error`, `mime_type`).
   unsupported. Both give a clear "paste the links" error.
 - Possible later: detect gradual content change (scrolls) instead of only hard cuts; a naive
   pixel-diff detector was too noisy on camera motion.
-- Not a git repo yet.
 
 ## Next steps
 1. `rm -rf .venv && uv sync --group dev && uv run pytest`
@@ -75,3 +74,11 @@ CallToolResult fields are snake_case (`is_error`, `mime_type`).
 - `uv` for everything; Python >= 3.10.
 - Keep the tool dependency-light and one-command to install; setup friction kills free tools.
 - Config only via VIDEO_ANALYZER_* env vars (see config.py / README).
+
+## Publishing (2026-12-06)
+- GitHub: https://github.com/Mahanteshambi/video-analyzer (public). CI: .github/workflows/ci.yml.
+- PyPI: `vidlens` (video-analyzer* names taken/too similar). Trusted publishing, no tokens.
+- MCP registry: io.github.Mahanteshambi/video-analyzer (server.json; description <= 100 chars).
+- Release: bump version in pyproject.toml, server.json (2 places), .claude-plugin/plugin.json,
+  then push tag vX.Y.Z -> release.yml publishes PyPI then MCP registry.
+- Anthropic plugin directory: user submits at claude.ai/directory/manage (needs their login).
