@@ -1,6 +1,6 @@
 [project]
 name = "vidlens"
-version = "0.1.0"
+version = "0.1.1"
 description = "Turn Instagram Reels, YouTube Shorts and X videos into transcripts, keyframes and metadata that Claude can analyze."
 readme = "README.md"
 license = { text = "MIT" }
