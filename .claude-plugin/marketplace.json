@@ -1,6 +1,11 @@
 {
   "name": "video-analyzer",
-  "owner": { "name": "Mahantesh" },
+  "owner": {
+    "name": "Mahantesh"
+  },
+  "metadata": {
+    "description": "Let Claude watch short videos from a link: Instagram Reels, YouTube Shorts, X and TikTok."
+  },
   "plugins": [
     {
       "name": "video-analyzer",
