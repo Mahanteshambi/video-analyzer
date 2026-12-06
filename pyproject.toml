@@ -1,5 +1,5 @@
 [project]
-name = "video-analyzer-local"
+name = "vidlens"
 version = "0.1.0"
 description = "Turn Instagram Reels, YouTube Shorts and X videos into transcripts, keyframes and metadata that Claude can analyze."
 readme = "README.md"

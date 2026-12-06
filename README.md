@@ -1,7 +1,7 @@
 # video-analyzer
 
 [![tests](https://github.com/Mahanteshambi/video-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahanteshambi/video-analyzer/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/video-analyzer-local)](https://pypi.org/project/video-analyzer-local/)
+[![PyPI](https://img.shields.io/pypi/v/vidlens)](https://pypi.org/project/vidlens/)
 
 Let Claude **watch** short videos from a link: Instagram Reels, YouTube Shorts, X and TikTok
 (anything [yt-dlp](https://github.com/yt-dlp/yt-dlp) supports). Free, local, no API keys.
@@ -65,7 +65,7 @@ Add this to `~/Library/Application Support/Claude/claude_desktop_config.json` an
   "mcpServers": {
     "video-analyzer": {
       "command": "/opt/homebrew/bin/uvx",
-      "args": ["--from", "video-analyzer-local", "video-analyzer-mcp"]
+      "args": ["--from", "vidlens", "video-analyzer-mcp"]
     }
   }
 }
@@ -74,8 +74,8 @@ Add this to `~/Library/Application Support/Claude/claude_desktop_config.json` an
 ### Terminal
 
 ```bash
-uvx --from video-analyzer-local video-analyzer "https://www.instagram.com/reel/XXXXXXXXX/"
-uvx --from video-analyzer-local video-analyzer "https://www.youtube.com/@somechannel" --list 10 --popular
+uvx --from vidlens video-analyzer "https://www.instagram.com/reel/XXXXXXXXX/"
+uvx --from vidlens video-analyzer "https://www.youtube.com/@somechannel" --list 10 --popular
 ```
 
 ## Tools
