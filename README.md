@@ -8,38 +8,21 @@ Let Claude **watch** short videos from a link: Instagram Reels, YouTube Shorts, 
 
 <!-- mcp-name: io.github.Mahanteshambi/video-analyzer -->
 
-![demo](https://raw.githubusercontent.com/Mahanteshambi/video-analyzer/main/docs/demo.gif)
-
 Paste a link into Claude and ask anything: *"summarise this Reel"*, *"why does the hook work?"*,
-*"fact-check her stock claim"*, *"what do this channel's 10 most-viewed Shorts have in common?"*
+*"fact-check this claim"*, *"what do this channel's 10 most-viewed Shorts have in common?"*
+
+![Two real examples: listing the camera angles in a music-only Short, and comparing a channel's top Shorts](https://raw.githubusercontent.com/Mahanteshambi/video-analyzer/main/docs/examples.png)
+
+<sub>Real answers from real runs. The left video has no speech at all: every angle came from the text on screen.</sub>
 
 ## How it works
 
-```
-link ─► yt-dlp download ─► ffmpeg ─┬─► audio ─► Whisper (local) ─► timestamped transcript
-                                   └─► keyframes spread over the video, snapped to scene cuts (first = hook, last = ending)
-                                                │
-              caption + views/likes + transcript + keyframe images ─► Claude analyses
-```
+![How it works: you paste a link, your computer downloads the video, transcribes it and picks keyframes, then Claude reads both and answers](https://raw.githubusercontent.com/Mahanteshambi/video-analyzer/main/docs/how-it-works.png)
 
-- **Runs on your machine.** Transcription is local (faster-whisper); no API keys, no server.
-- **Claude does the thinking.** The tool returns raw material; Claude reads the transcript *and*
-  looks at the keyframes, so music-only Reels with text overlays work too.
-- **Whole channels.** List a YouTube channel's or TikTok profile's videos (by views) and compare them.
-- **Cached.** The same link isn't processed twice.
-
-### Example
-
-From the [demo video](docs/demo-reel.mp4) (a 15s Reel with text cards and a voice-over), the tool
-returns a transcript plus these keyframes, one per text card:
-
-![keyframes](https://raw.githubusercontent.com/Mahanteshambi/video-analyzer/main/docs/keyframes.jpg)
-
-Claude then answers from both, e.g.:
-
-> **Gist:** a productivity listicle: "3 habits that save 2 hours a day".
-> **Hook (0–3s):** the promise "save 2 hours a day" spoken and on screen at once.
-> **Structure:** hook → 3 numbered tips (email twice a day, 2-minute rule, plan tomorrow tonight) → "Follow for more" CTA, about 3s per card.
+- **Listen:** [faster-whisper](https://github.com/SYSTRAN/faster-whisper) transcribes speech with timestamps, in any language. Music-only videos come back empty instead of with made-up lyrics.
+- **Look:** a frame is taken just after every scene cut or text change (about one per second, up to 20), so text overlays and listicle cards are captured.
+- **Claude does the thinking:** the tool makes no AI calls of its own. Analysis runs on your own Claude plan.
+- **Cached:** asking about the same link again is instant.
 
 ## Install
 
