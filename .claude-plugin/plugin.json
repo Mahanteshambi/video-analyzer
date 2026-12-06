@@ -1,0 +1,29 @@
+{
+  "name": "video-analyzer",
+  "version": "0.1.0",
+  "description": "Let Claude watch short videos from a link: Instagram Reels, YouTube Shorts, X and TikTok. Local transcription (Whisper) plus keyframes; no API keys, nothing leaves your machine except the download.",
+  "author": {
+    "name": "Mahantesh"
+  },
+  "license": "MIT",
+  "keywords": [
+    "instagram",
+    "reels",
+    "youtube",
+    "shorts",
+    "video",
+    "transcript",
+    "mcp"
+  ],
+  "mcpServers": {
+    "video-analyzer": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "video-analyzer-mcp"
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "video-analyzer",
+  "owner": { "name": "Mahantesh" },
+  "plugins": [
+    {
+      "name": "video-analyzer",
+      "source": "./",
+      "description": "Analyze Instagram Reels, YouTube Shorts, X and TikTok videos from a link."
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[project]
+name = "video-analyzer-local"
+version = "0.1.0"
+description = "Turn Instagram Reels, YouTube Shorts and X videos into transcripts, keyframes and metadata that Claude can analyze."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mahantesh Ambi" }]
+keywords = ["instagram", "reels", "youtube-shorts", "tiktok", "whisper", "mcp", "claude", "video-analysis"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Multimedia :: Video",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "yt-dlp>=2025.1.1",
+    "faster-whisper>=1.1.0",
+    "mcp>=2.0,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/Mahanteshambi/video-analyzer"
+Issues = "https://github.com/Mahanteshambi/video-analyzer/issues"
+
+[project.scripts]
+video-analyzer = "video_analyzer.cli:main"
+video-analyzer-mcp = "video_analyzer.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/video_analyzer"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["docs", ".github", "dist"]
