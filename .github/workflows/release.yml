@@ -16,8 +16,8 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
       - run: uv build
       - run: uv publish --trusted-publishing always
 
@@ -30,7 +30,7 @@ jobs:
     env:
       MCP_PUBLISHER_VERSION: v1.8.21
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: sigstore/cosign-installer@v4.1.4
       - name: Download and verify mcp-publisher
         run: |
