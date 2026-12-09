@@ -72,6 +72,17 @@ uvx --from vidlens video-analyzer "https://www.youtube.com/@somechannel" --list 
 | `analyze_video(url, max_frames=None, refresh=False)` | metadata, caption, timestamped transcript, keyframe images |
 | `get_transcript(url)` | metadata, caption and transcript as JSON (no images, cheaper) |
 | `list_videos(url, limit=10, sort="recent")` | a YouTube channel's Shorts (or playlist, TikTok profile) with views; `sort="popular"` for most viewed. Not Instagram/X profiles |
+| `recall_knowledge(topics=None)` | learning mode: what you already learned about these topics, or an overview of your knowledge map |
+| `save_learning(url, ...)` | learning mode: saves a video's concepts, rated claims and quiz results to your knowledge map |
+
+## Learning mode
+
+`/learn-reel <url>` turns a video into a short lesson: Claude teaches the key idea, links it to
+videos you watched before, rates each claim (solid / shaky / hype / unverified, with sources),
+asks 2-3 questions and grades your answers, then suggests what to watch or read next.
+Everything goes into a local knowledge map (SQLite, on your machine).
+`/learn-reel review` quizzes you on what you got wrong; `/learn-reel map` shows what you've learned.
+Design: [docs/learning-mode.md](docs/learning-mode.md).
 
 ## Settings (environment variables)
 
@@ -80,6 +91,7 @@ uvx --from vidlens video-analyzer "https://www.youtube.com/@somechannel" --list 
 | `VIDEO_ANALYZER_WHISPER_MODEL` | `large-v3-turbo` | `small` = 480 MB download but slower and much worse on mixed-language speech; `tiny`/`base` = smallest |
 | `VIDEO_ANALYZER_COOKIES_BROWSER` | unset | `chrome`, `safari` or `firefox`: use your logged-in session when a site asks for login or rate-limits |
 | `VIDEO_ANALYZER_CACHE` | `~/.cache/video-analyzer` | where results and keyframes are stored |
+| `VIDEO_ANALYZER_KNOWLEDGE` | `~/.local/share/video-analyzer/knowledge.db` | learning mode's knowledge map (kept out of the cache so clearing it is safe) |
 | `VIDEO_ANALYZER_MAX_DURATION` | `900` | refuse videos longer than this (seconds) |
 
 For Claude Desktop, put these in an `"env": { ... }` block next to `"args"`.

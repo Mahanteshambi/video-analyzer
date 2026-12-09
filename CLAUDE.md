@@ -52,6 +52,15 @@ CallToolResult fields are snake_case (`is_error`, `mime_type`).
 - Possible later: detect gradual content change (scrolls) instead of only hard cuts; a naive
   pixel-diff detector was too noisy on camera motion.
 
+## Learning mode (branch learning-mode, 2026-12-09, unreleased)
+- /learn-reel: teach, link to earlier videos, rate claims, 2-3 question check, save, suggest next.
+  knowledge.py (SQLite) + MCP tools recall_knowledge / save_learning; skill skills/video-learning.
+  Design: docs/learning-mode.md. Inspired by LearnHarness (AGPL): no code copied.
+- Concept matching is word-stem overlap (first 4 letters) + known_concepts list for synonyms;
+  exact phrase matching missed obvious links in a real run.
+- Verified end to end with `claude -p --plugin-dir .` on two thewise_analyst Reels: linked
+  concepts across them, re-explained the missed one, saved checks.
+
 ## Next steps
 - Consider YouTube's own captions to skip Whisper; Instagram carousel posts (multiple videos).
 - Gradual-change (scroll) detection for keyframes.

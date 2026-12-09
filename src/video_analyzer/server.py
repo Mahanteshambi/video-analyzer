@@ -11,6 +11,7 @@ import json
 
 from mcp.server.mcpserver import Image, MCPServer
 
+from . import knowledge
 from .fetch import FetchError, list_videos as _list_videos
 from .media import MediaError
 from .pipeline import analyze, to_markdown
@@ -22,7 +23,8 @@ mcp = MCPServer(
         "link (or a local video path) and wants it summarised, analysed, fact-checked or broken down. "
         "Read the transcript AND look at the keyframes: many short videos carry their message in "
         "on-screen text with music only. Use get_transcript when only the words are needed. "
-        "For a whole channel (YouTube, TikTok), call list_videos first, then analyse the videos."
+        "For a whole channel (YouTube, TikTok), call list_videos first, then analyse the videos. "
+        "In learning mode (/learn-reel), call recall_knowledge before teaching and save_learning after."
     ),
 )
 
@@ -81,6 +83,44 @@ async def list_videos(url: str, limit: int = 10, sort: str = "recent") -> str:
     except FetchError as exc:
         raise ValueError(str(exc)) from exc
     return json.dumps(result, ensure_ascii=False, indent=2)
+
+
+@mcp.tool(structured_output=False)
+async def recall_knowledge(topics: list[str] | None = None) -> str:
+    """Learning mode: what the user already learned from earlier videos (local knowledge map).
+
+    Call before teaching a new video, with its main topics, to link new ideas to old ones and
+    reuse existing concept names. With no topics: an overview (all concept names, concepts the
+    user got wrong in comprehension checks, recent videos, claims flagged as shaky or hype).
+
+    Args:
+        topics: Words or concept names to look up, e.g. ["compound interest", "index funds"].
+    """
+    result = await asyncio.to_thread(knowledge.recall, topics)
+    return json.dumps(result, ensure_ascii=False, indent=2)
+
+
+@mcp.tool(structured_output=False)
+async def save_learning(url: str, title: str = "", author: str = "", gist: str = "",
+                        concepts: list[dict] | None = None, claims: list[dict] | None = None,
+                        checks: list[dict] | None = None) -> str:
+    """Learning mode: save what the user learned from a video to their local knowledge map.
+
+    Reuse concept names that recall_knowledge returned, so videos link up. Saving the same
+    url again updates it.
+
+    Args:
+        url: The video link.
+        title: Video title. author: Creator. gist: One-sentence takeaway.
+        concepts: [{"name": "Compound interest", "summary": "one line", "related": ["Inflation"]}]
+        claims: [{"text": "...", "time": 12.5, "verdict": "solid|shaky|hype|unverified",
+                  "note": "why", "sources": ["https://..."]}]
+        checks: Comprehension-check results: [{"concept": "Compound interest",
+                  "question": "...", "correct": true}]
+    """
+    result = await asyncio.to_thread(knowledge.save_lesson, url, title, author, gist,
+                                     concepts, claims, checks)
+    return json.dumps(result)
 
 
 def main() -> None:

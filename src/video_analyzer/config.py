@@ -28,3 +28,11 @@ def cookies_browser() -> str | None:
 def max_duration_seconds() -> int:
     # Guard against someone pasting a 2-hour video into a "short" analyzer.
     return int(os.environ.get("VIDEO_ANALYZER_MAX_DURATION", "900"))
+
+
+def knowledge_db() -> Path:
+    # Learning mode's knowledge map. Not under the cache dir: clearing the cache must not wipe it.
+    default = Path.home() / ".local" / "share" / "video-analyzer" / "knowledge.db"
+    path = Path(os.environ.get("VIDEO_ANALYZER_KNOWLEDGE", default)).expanduser()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    return path
