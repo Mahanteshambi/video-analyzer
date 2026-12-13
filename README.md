@@ -3,14 +3,31 @@
 [![tests](https://github.com/Mahanteshambi/video-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahanteshambi/video-analyzer/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/vidlens)](https://pypi.org/project/vidlens/)
 
-Let Claude **watch** short videos from a link: Instagram Reels, YouTube Shorts, X and TikTok
-(anything [yt-dlp](https://github.com/yt-dlp/yt-dlp) supports). Free, local, no API keys.
+**Ask Claude about any Instagram Reel, X, TikTok or YouTube video. Free, runs on your laptop.**
+(Installs as [`vidlens`](https://pypi.org/project/vidlens/); works with anything [yt-dlp](https://github.com/yt-dlp/yt-dlp) supports.)
+
+NotebookLM, ChatGPT and Claude can't open an Instagram Reel link. This can: it downloads the video on your machine,
+transcribes it and grabs keyframes, then Claude watches and answers. No API keys.
+
+> **Works in Claude Code and Claude Desktop** (and any MCP client). It does not work on the claude.ai website,
+> because the video is processed on your own computer.
 
 <!-- mcp-name: io.github.Mahanteshambi/video-analyzer -->
 
 ![30-second demo: install, paste a link, the tool watches the video, Claude answers](https://raw.githubusercontent.com/Mahanteshambi/video-analyzer/main/docs/demo.gif)
 
 <sub>[Watch as MP4](docs/demo.mp4)</sub>
+
+### 30-second quick start (Claude Code)
+
+Needs [uv](https://docs.astral.sh/uv/) and ffmpeg (`brew install uv ffmpeg` on macOS).
+
+```
+/plugin marketplace add Mahanteshambi/video-analyzer
+/plugin install video-analyzer@video-analyzer
+```
+
+Start a new session and paste a Reel link: *"why did this go viral?"*. Claude Desktop and terminal setup are under [Install](#install).
 
 Paste a link into Claude and ask anything: *"summarise this Reel"*, *"why does the hook work?"*,
 *"fact-check this claim"*, *"what do this channel's 10 most-viewed Shorts have in common?"*
@@ -107,3 +124,8 @@ connection. Platforms' terms of service (including Instagram's) restrict automat
 are responsible for how you use it. Respect creators' copyright; don't republish their content. For personal use.
 
 MIT licensed.
+
+---
+
+If it saved you a download-transcribe-screenshot loop, a star helps other people find it.
+Built by [@aicfohq](https://instagram.com/aicfohq).
